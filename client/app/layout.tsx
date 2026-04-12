@@ -4,9 +4,26 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 
-const playfairDisplayHeading = Playfair_Display({subsets:['latin'],variable:'--font-heading'});
+import { AppSidebar } from "@/components/app-sidebar"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import { Separator } from "@/components/ui/separator"
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
+import { TooltipProvider } from "@/components/ui/tooltip";
 
-const nunitoSans = Nunito_Sans({subsets:['latin'],variable:'--font-sans'})
+const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' });
+
+const nunitoSans = Nunito_Sans({ subsets: ['latin'], variable: '--font-sans' })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -25,7 +42,45 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", nunitoSans.variable, playfairDisplayHeading.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <TooltipProvider>
+
+            <SidebarProvider
+              style={
+                {
+                  "--sidebar-width": "300px",
+                } as React.CSSProperties
+              }
+            >
+              <AppSidebar />
+              <SidebarInset className="flex h-screen flex-col">
+                {/* Header - Tactical Style */}
+                <header className="z-50 sticky top-0 flex shrink-0 items-center gap-3 border-b border-muted-foreground px-4 py-2.5">
+                  <SidebarTrigger className="-ml-1" />
+
+                  <div className="flex items-center gap-2 font-mono text-sm tracking-widest text-emerald-400">
+                    <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+                    OPERATIONS TERMINAL
+                  </div>
+
+                  <div className="ml-auto flex items-center gap-4 text-xs">
+                    <div>GRID: 22N-88E</div>
+                    <div>GPS: 22N-88E</div>
+                    <div>MOCK: 22N-88E</div>
+                    <div>UTC: {new Date().toISOString().slice(11, 19)}</div>
+                    <div>IST: {new Date().toISOString().slice(11, 19)}</div>
+                    <div className="px-2 py-1 bg-red-500/20 text-red-400 border border-red-500/50 rounded">THREAT LEVEL: LOW</div>
+                  </div>
+                </header>
+
+                {/* Map Container - Full remaining height, no padding */}
+                <div className="flex flex-1 overflow-hidden relative p-3">
+                  {children}
+                </div>
+              </SidebarInset>
+            </SidebarProvider>
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
