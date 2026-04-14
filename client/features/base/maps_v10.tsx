@@ -2961,8 +2961,8 @@ function TacticalMaritimeMapInner({
         map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
 
         map.on('load', () => {
-            map.addSource('osm-sea', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18, attribution: '© <a href="https://www.openseamap.org" target="_blank">OpenSeaMap</a>' });
-            map.addLayer({ id: 'osm-sea-lyr', type: 'raster', source: 'osm-sea', paint: { 'raster-opacity': 0.68 } });
+            // map.addSource('osm-sea', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18, attribution: '© <a href="https://www.openseamap.org" target="_blank">OpenSeaMap</a>' });
+            // map.addLayer({ id: 'osm-sea-lyr', type: 'raster', source: 'osm-sea', paint: { 'raster-opacity': 0.68 } });
             registerPOIImages(map); // v8: register custom POI icon images
             initDrawSources(map);
             map.resize(); syncState(); setReady(true);
@@ -3031,15 +3031,15 @@ function TacticalMaritimeMapInner({
         // for some MapLibre versions; 'styledata' is reliable for subsequent setStyle() calls.
         map.once('styledata', () => {
             // Re-add OpenSeaMap (wiped by setStyle)
-            if (!map.getSource('osm-sea')) {
-                map.addSource('osm-sea', {
-                    type: 'raster',
-                    tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'],
-                    tileSize: 256, maxzoom: 18,
-                    attribution: '© <a href="https://www.openseamap.org" target="_blank">OpenSeaMap</a>',
-                });
-                map.addLayer({ id: 'osm-sea-lyr', type: 'raster', source: 'osm-sea', paint: { 'raster-opacity': 0.68 } });
-            }
+            // if (!map.getSource('osm-sea')) {
+            //     map.addSource('osm-sea', {
+            //         type: 'raster',
+            //         tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'],
+            //         tileSize: 256, maxzoom: 18,
+            //         attribution: '© <a href="https://www.openseamap.org" target="_blank">OpenSeaMap</a>',
+            //     });
+            //     map.addLayer({ id: 'osm-sea-lyr', type: 'raster', source: 'osm-sea', paint: { 'raster-opacity': 0.68 } });
+            // }
             registerPOIImages(map);
             initDrawSources(map);
             map.resize();
