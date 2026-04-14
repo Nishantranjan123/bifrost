@@ -1144,7 +1144,7 @@ const HUDBOX: React.CSSProperties = {
 };
 
 type LoadStatus2 = LoadStatus;
-function Dot({ s }: { s: LoadStatus2 }) {
+function Dot({ s }: { s: LoadStatus }) {
     const c = s === 'ok' ? '#22ff88' : s === 'error' ? '#ff4444' : s === 'loading' ? '#ffaa00' : '#333';
     return <span className="inline-block w-1.5 h-1.5 rounded-full shrink-0"
         style={{ background: c, boxShadow: s === 'ok' || s === 'loading' ? `0 0 5px ${c}` : undefined }} />;
