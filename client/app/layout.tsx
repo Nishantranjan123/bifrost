@@ -72,7 +72,7 @@ export default function RootLayout({
                       <TClock />
                       {/* Portal target for ThreatAlertBanner from maps_v16.tsx */}
                       <div id="map-threats-portal" />
-                      <ThreatPanel />
+                      {/* <ThreatPanel /> */}
                     </div>
                   </header>
 
