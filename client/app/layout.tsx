@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Nunito_Sans, Playfair_Display } from "next/font/goog
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
+import { MapSidebarProvider } from "@/features/base/map-sidebar-context";
 
 import { AppSidebar } from "@/components/app-sidebar"
 import {
@@ -48,6 +49,7 @@ export default function RootLayout({
         <ThemeProvider>
           <TooltipProvider>
 
+            <MapSidebarProvider>
             <SidebarProvider
               style={
                 {
@@ -78,6 +80,7 @@ export default function RootLayout({
                 </div>
               </SidebarInset>
             </SidebarProvider>
+            </MapSidebarProvider>
           </TooltipProvider>
         </ThemeProvider>
       </body>

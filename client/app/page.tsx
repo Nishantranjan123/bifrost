@@ -1,4 +1,4 @@
-import TacticalMaritimeMap from "@/features/base/maps_v13";
+import TacticalMaritimeMap from "@/features/base/maps_v16";
 
 export default function Page() {
   return (

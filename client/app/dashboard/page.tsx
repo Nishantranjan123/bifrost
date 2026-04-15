@@ -13,6 +13,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { MapSidebarProvider } from "@/features/base/map-sidebar-context"
 
 export default function Page() {
   return (
