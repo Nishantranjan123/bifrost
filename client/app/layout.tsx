@@ -20,6 +20,9 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Clock } from "lucide-react";
+import TClock from "@/components/ui/clock";
+import { ThreatPanel } from "@/features/cop/components/panels/threat";
 
 const playfairDisplayHeading = Playfair_Display({ subsets: ['latin'], variable: '--font-heading' });
 
@@ -63,13 +66,9 @@ export default function RootLayout({
                     OPERATIONS TERMINAL
                   </div>
 
-                  <div className="ml-auto flex items-center gap-4 text-xs">
-                    <div>GRID: 22N-88E</div>
-                    <div>GPS: 22N-88E</div>
-                    <div>MOCK: 22N-88E</div>
-                    <div>UTC: {new Date().toISOString().slice(11, 19)}</div>
-                    <div>IST: {new Date().toISOString().slice(11, 19)}</div>
-                    <div className="px-2 py-1 bg-red-500/20 text-red-400 border border-red-500/50 rounded">THREAT LEVEL: LOW</div>
+                  <div className="ml-auto flex items-center justify-end gap-4 text-xs">
+                    <TClock />
+                    <ThreatPanel />
                   </div>
                 </header>
 

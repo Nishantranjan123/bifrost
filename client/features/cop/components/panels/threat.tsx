@@ -18,21 +18,23 @@ const DEMO_ALERTS = [
     { time: '17:44', text: 'IMBL crossing confirmed, INS Vikramaditya responded', level: 'MEDIUM' },
 ];
 
-export function ThreatPanel({ threatcon, onThreatcon }: { threatcon: ThreatCon; onThreatcon: (t: ThreatCon) => void }) {
+export function ThreatPanel() {
     const [open, setOpen] = useState(false);
+    const [threatcon, setThreatcon] = useState<ThreatCon>('LOW');
+
     const col = THREATCON_COLOR[threatcon];
     return (
-        <div className="absolute z-30 pointer-events-auto" style={{ top: '3px', left: '50%', transform: 'translateX(-50%)' }}>
-            <button onClick={() => setOpen(o => !o)} style={{ ...HUDBOX, display: 'flex', alignItems: 'center', gap: 8, padding: '4px 12px', border: `1px solid ${col}44`, background: THREATCON_BG[threatcon], cursor: 'pointer', fontFamily: '"Courier New", monospace', fontSize: 9, letterSpacing: '0.2em', fontWeight: 700, color: col }}>
+        <div className="relative z-30 pointer-events-auto">
+            <button onClick={() => setOpen(o => !o)} style={{ ...HUDBOX, display: 'flex', alignItems: 'center', gap: 8, padding: '5px 12px', border: `1px solid ${col}44`, background: THREATCON_BG[threatcon], cursor: 'pointer',fontSize: 11, letterSpacing: '', fontWeight: 700, color: col }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: col, boxShadow: `0 0 6px ${col}`, display: 'inline-block' }} />
-                THREATCON: {threatcon}
+                THREAT: {threatcon}
                 <span style={{ fontSize: 8, opacity: 0.5 }}>{open ? '▲' : '▼'}</span>
             </button>
             {open && (
-                <div style={{ ...HUDBOX, marginTop: 2, minWidth: 310, maxWidth: 380 }} className="font-mono text-[8.5px]">
+                <div style={{ ...HUDBOX, marginTop: 2, minWidth: 310, maxWidth: 380 }} className="font-mono text-[8.5px] absolute right-0 bg-background/95 backdrop-blur-sm border border-white/10 rounded">
                     <div className="flex gap-1 px-3 pt-2 pb-1.5 border-b" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
                         {(['LOW', 'BRAVO', 'CHARLIE', 'DELTA'] as ThreatCon[]).map(t => (
-                            <button key={t} onClick={() => onThreatcon(t)} style={{ cursor: 'pointer', flex: 1, padding: '3px 0', borderRadius: 3, fontFamily: '"Courier New",monospace', fontSize: 8, fontWeight: 700, letterSpacing: '.1em', background: threatcon === t ? THREATCON_BG[t] : 'transparent', border: `1px solid ${threatcon === t ? THREATCON_COLOR[t] + '88' : 'rgba(255,255,255,0.08)'}`, color: THREATCON_COLOR[t] }}>{t}</button>
+                            <button key={t} onClick={() => setThreatcon(t)} style={{ cursor: 'pointer', flex: 1, padding: '3px 0', borderRadius: 3, fontFamily: '"Courier New",monospace', fontSize: 8, fontWeight: 700, letterSpacing: '.1em', background: threatcon === t ? THREATCON_BG[t] : 'transparent', border: `1px solid ${threatcon === t ? THREATCON_COLOR[t] + '88' : 'rgba(255,255,255,0.08)'}`, color: THREATCON_COLOR[t] }}>{t}</button>
                         ))}
                     </div>
                     <div className="px-3 py-2">
