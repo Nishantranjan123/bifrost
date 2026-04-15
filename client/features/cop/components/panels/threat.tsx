@@ -52,3 +52,60 @@ export function ThreatPanel() {
         </div>
     );
 }
+
+import { createPortal } from "react-dom";
+import { useEffect } from "react";
+
+export function ThreatAlertBanner({
+    threats,
+    onClear,
+    onThreatClick
+}: {
+    threats: Array<{ id: string; name: string; behavior: string; riskScore: number; lat: number; lng: number }>;
+    onClear: () => void;
+    onThreatClick: (lng: number, lat: number) => void;
+}) {
+    const [open, setOpen] = useState(false);
+    const [portalEl, setPortalEl] = useState<HTMLElement | null>(null);
+
+    useEffect(() => {
+        setPortalEl(document.getElementById('map-threats-portal'));
+    }, []);
+
+    // Also auto-open when a new threat is detected? We can just leave it for now.
+    useEffect(() => {
+        if (threats.length > 0) setOpen(true);
+        else setOpen(false);
+    }, [threats.length]);
+
+    if (!portalEl || threats.length === 0) return null;
+
+    return createPortal(
+        <div className="relative z-50 pointer-events-auto">
+            <button onClick={() => setOpen(o => !o)} 
+                style={{ ...HUDBOX, display: 'flex', alignItems: 'center', gap: 8, padding: '5px 12px', border: '1px solid rgba(255,34,68,0.4)', background: 'rgba(255,34,68,0.1)', cursor: 'pointer', fontSize: 11, fontWeight: 700, color: '#ff2244' }}>
+                <span className="animate-pulse">🚨</span> THREAT DETECTIONS ({threats.length})
+                <span style={{ fontSize: 8, opacity: 0.5 }}>{open ? '▲' : '▼'}</span>
+            </button>
+            
+            {open && (
+                <div style={{ ...HUDBOX, marginTop: 2, minWidth: 310, maxWidth: 380 }} className="font-mono text-[8.5px] absolute right-0 bg-background/95 backdrop-blur-sm border border-white/10 rounded">
+                    <div className="flex gap-1 px-3 pt-2 pb-1.5 border-b justify-between items-center" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
+                        <div style={{ fontSize: '8px', color: '#ff2244', fontWeight: 700 }}>ACTIVE THREATS</div>
+                        <button onClick={onClear} style={{ background: 'none', border: '1px solid rgba(255,34,68,0.3)', borderRadius: 2, color: '#ff2244', fontSize: 7, cursor: 'pointer', padding: '1px 5px' }}>CLEAR</button>
+                    </div>
+                    <div className="px-3 py-2" style={{ maxHeight: 300, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
+                        {threats.map(t => (
+                            <div key={t.id} onClick={() => onThreatClick(t.lng, t.lat)} style={{ padding: '5px 8px', background: 'rgba(255,34,68,0.1)', border: '1px solid rgba(255,34,68,0.3)', borderRadius: 2, cursor: 'pointer' }}>
+                                <div style={{ color: '#ff2244', fontSize: '8.5px', fontWeight: 700 }}>{t.name}</div>
+                                <div style={{ color: '#ffaa00', fontSize: '7.5px', marginTop: '2px' }}>⚠ {t.behavior}</div>
+                                <div style={{ color: '#22ff88', fontSize: '7px', marginTop: '1px' }}>Risk: {t.riskScore}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
+        </div>,
+        portalEl
+    );
+}

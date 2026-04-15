@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
 import { createPortal } from 'react-dom';
 import { useMapSidebar, type MapPanelKey } from './map-sidebar-context';
 import BottomControlBar from '../cop/components/ui/bottom-control-bar';
+import { ThreatAlertBanner } from '../cop/components/panels/threat';
 
 // ══════════════════════════════════════════════════════════════════════════════
 //  §1  TYPES
@@ -2952,7 +2953,6 @@ function radarStateToTrack(rs: RadarState): TrackedVessel {
                     : 0;
     const anomalies: string[] = isDark ? ['NO AIS SIGNAL', 'NON-COOPERATIVE'] : [];
     if (behavior && !isDark) anomalies.push(behavior);
-    console.log(rs.name, behavior);
     return {
         id: rs.id,
         source: rs.hasAIS ? 'AIS' : 'RADAR',
@@ -3592,6 +3592,7 @@ function TacticalMaritimeMapInner({ center = [88.0, 20.5], zoom = 7.5, showContr
 
     const { nvg, setNvg } = useNightVision(ready ? mapRef.current : null);
 
+    // Map initialization
     // ══════════════════════════════════════════════════════════════════════════════
     //  MAP INITIALIZATION + STYLE CHANGE (Clean & Reliable)
     // ══════════════════════════════════════════════════════════════════════════════
@@ -3935,25 +3936,11 @@ function TacticalMaritimeMapInner({ center = [88.0, 20.5], zoom = 7.5, showContr
             )}
 
             {/* ── THREAT DETECTION PANEL (TOP CENTER) ─── */}
-            {threats.length > 0 && (
-                <div className="absolute z-30 pointer-events-auto" style={{ top: '60px', left: '50%', transform: 'translateX(-50%)', maxWidth: 380 }}>
-                    <div style={{ ...HUDBOX, padding: '8px 12px' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                            <div style={{ fontSize: '8px', color: '#ff2244', fontWeight: 700 }}>🚨 Threat Detections ({threats.length})</div>
-                            <button onClick={() => setThreats([])} style={{ background: 'none', border: '1px solid rgba(255,34,68,0.3)', borderRadius: 2, color: '#ff2244', fontSize: 7, cursor: 'pointer', padding: '1px 5px' }}>✕</button>
-                        </div>
-                        <div style={{ maxHeight: 300, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
-                            {threats.map(t => (
-                                <div key={t.id} onClick={() => mapRef.current?.flyTo({ center: [t.lng, t.lat], zoom: 8, duration: 800 })} style={{ padding: '5px 8px', background: 'rgba(255,34,68,0.1)', border: '1px solid rgba(255,34,68,0.3)', borderRadius: 2, cursor: 'pointer' }}>
-                                    <div style={{ color: '#ff2244', fontSize: '8.5px', fontWeight: 700 }}>{t.name}</div>
-                                    <div style={{ color: '#ffaa00', fontSize: '7.5px', marginTop: '2px' }}>⚠ {t.behavior}</div>
-                                    <div style={{ color: '#22ff88', fontSize: '7px', marginTop: '1px' }}>Risk: {t.riskScore}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            )}
+            <ThreatAlertBanner
+                threats={threats}
+                onClear={() => setThreats([])}
+                onThreatClick={(lng, lat) => mapRef.current?.flyTo({ center: [lng, lat], zoom: 8, duration: 800 })}
+            />
 
             {/* ── SIDEBAR PANEL CONTENT (rendered via portal into app sidebar) ─── */}
             {sidebarPortalEl && activePanel && createPortal(
