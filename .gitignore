@@ -1,0 +1,12 @@
+# Visual Studio
+.vs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
